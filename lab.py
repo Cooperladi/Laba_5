@@ -1,14 +1,15 @@
 import os
 
-from flask import Flask, render_template_string
+from flask import Flask, render_template_string, url_for
 
 app = Flask(__name__)
 
-# Эмодзи — намеренная иллюстративная стилистика каталога; внешние изображения не используются.
+# Для первых трёх карточек используются локальные изображения из static/images.
+# Остальные карточки сохраняют эмодзи-иллюстрации.
 MEMES = [
-    {"id": "sigma", "emoji": "🗿", "color": "yellow", "category": "classic", "title": "Сигма-режим", "description": "Для ситуаций, когда просто молча делаешь своё дело.", "price": "99 вайб-коинов"},
-    {"id": "frog", "emoji": "🐸", "color": "pink", "category": "animals", "title": "Лягушачий дзен", "description": "Когда дедлайны горят, а ты решил быть лягушкой.", "price": "75 вайб-коинов"},
-    {"id": "deadline", "emoji": "💀", "color": "blue", "category": "reaction", "title": "Я после дедлайна", "description": "Универсальная реакция на новости и сообщения.", "price": "120 вайб-коинов"},
+    {"id": "sigma", "emoji": "🗿", "image": "foto.jpg", "color": "yellow", "category": "classic", "title": "Сигма-режим", "description": "Для ситуаций, когда просто молча делаешь своё дело.", "price": "99 вайб-коинов"},
+    {"id": "frog", "emoji": "🐸", "image": "foto2.jpg", "color": "pink", "category": "animals", "title": "Лягушачий дзен", "description": "Когда дедлайны горят, а ты решил быть лягушкой.", "price": "75 вайб-коинов"},
+    {"id": "deadline", "emoji": "💀", "image": "foto3.jpg", "color": "blue", "category": "reaction", "title": "Я после дедлайна", "description": "Универсальная реакция на новости и сообщения.", "price": "120 вайб-коинов"},
     {"id": "cat", "emoji": "🐈", "color": "green", "category": "animals", "title": "Кот проверяет", "description": "Одобрено главным специалистом по лежанию на клавиатуре.", "price": "80 вайб-коинов"},
     {"id": "clown", "emoji": "🤡", "color": "orange", "category": "classic", "title": "План был надёжный", "description": "Для тех случаев, когда всё пошло не по плану.", "price": "110 вайб-коинов"},
     {"id": "melting", "emoji": "🫠", "color": "purple", "category": "reaction", "title": "Всё под контролем", "description": "Когда вокруг хаос, но ты сохраняешь лицо.", "price": "95 вайб-коинов"},
@@ -47,7 +48,8 @@ section{padding:75px 0}.section-title{font-size:38px;margin-bottom:20px;letter-s
 .filter{background:var(--control);color:white;border:1px solid #44444f;border-radius:25px;padding:10px 18px;cursor:pointer;font-weight:bold}
 .filter:hover,.filter.active{background:var(--accent);color:var(--dark)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{background:var(--alt);border-radius:20px;overflow:hidden;border:1px solid var(--border);transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-5px);border-color:var(--accent)}.card.hidden{display:none}
-.meme-image{height:190px;display:flex;justify-content:center;align-items:center;font-size:85px}.yellow{background:linear-gradient(135deg,#ffe45c,#f5a84e)}.pink{background:linear-gradient(135deg,#ff83b2,#a78bfa)}.blue{background:linear-gradient(135deg,#68e1e8,#5b91df)}.green{background:linear-gradient(135deg,#a6e89a,#43b99b)}.orange{background:linear-gradient(135deg,#ffb36b,#ff6d5d)}.purple{background:linear-gradient(135deg,#b9a0ff,#ec8fca)}
+.meme-image{height:190px;display:flex;justify-content:center;align-items:center;font-size:85px;overflow:hidden}.meme-image img{display:block;width:100%;height:100%;object-fit:contain;padding:8px}.meme-image .image-fallback{font-size:85px}
+.yellow{background:linear-gradient(135deg,#ffe45c,#f5a84e)}.pink{background:linear-gradient(135deg,#ff83b2,#a78bfa)}.blue{background:linear-gradient(135deg,#68e1e8,#5b91df)}.green{background:linear-gradient(135deg,#a6e89a,#43b99b)}.orange{background:linear-gradient(135deg,#ffb36b,#ff6d5d)}.purple{background:linear-gradient(135deg,#b9a0ff,#ec8fca)}
 .card-content{padding:20px}.card h3{margin-bottom:10px;font-size:21px}.card p{color:var(--muted);min-height:65px;margin-bottom:15px}.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}.price{color:var(--accent);font-weight:bold}
 .like{background:#33333e;color:var(--pink);border:0;border-radius:10px;padding:7px 12px;font-size:20px;cursor:pointer}.like.liked{background:var(--pink);color:white}
 .feature-icon{font-size:40px;margin-bottom:15px}.feature p{margin-top:10px}.quote{background:linear-gradient(110deg,#442b43,#1c4147);border:1px solid #44444f;padding:45px;border-radius:25px;font-size:30px;font-weight:bold;text-align:center}
@@ -72,7 +74,7 @@ dialog{margin:auto;width:min(520px,calc(100% - 28px));max-height:80vh;padding:24
 <section class="catalog" id="catalog"><div class="container"><h2 class="section-title">Каталог мемов</h2><p class="section-description">Выбирай мем под своё настроение. Добавляй понравившиеся варианты в избранное или в корзину. Корзина и избранное сохраняются в этом браузере.</p>
 <div class="filters"><button class="filter active" data-filter="all" aria-pressed="true">Все мемы</button><button class="filter" data-filter="classic" aria-pressed="false">Классика</button><button class="filter" data-filter="reaction" aria-pressed="false">Реакции</button><button class="filter" data-filter="animals" aria-pressed="false">Животные</button></div>
 <div class="cards">{% for meme in memes %}<article class="card" data-id="{{ meme.id }}" data-category="{{ meme.category }}">
-    <div class="meme-image {{ meme.color }}" role="img" aria-label="Эмодзи-иллюстрация: {{ meme.title }}">{{ meme.emoji }}</div>
+    <div class="meme-image {{ meme.color }}" {% if meme.image %}role="group" aria-label="Изображение и эмодзи-иллюстрация: {{ meme.title }}"><img src="{{ url_for('static', filename='images/' + meme.image) }}" alt="Мем: {{ meme.title }}" loading="lazy" decoding="async"><span class="image-fallback" aria-hidden="true" hidden>{{ meme.emoji }}</span>{% else %}role="img" aria-label="Эмодзи-иллюстрация: {{ meme.title }}">{{ meme.emoji }}{% endif %}</div>
     <div class="card-content"><h3>{{ meme.title }}</h3><p>{{ meme.description }}</p><div class="card-bottom"><span class="price">{{ meme.price }}</span><button class="like" type="button" aria-pressed="false" aria-label="Добавить «{{ meme.title }}» в избранное">♡</button><button class="btn add" type="button">В корзину +</button></div></div>
 </article>{% endfor %}</div></div></section>
 <section id="features"><div class="container"><h2 class="section-title">Почему мемы у нас?</h2><div class="features"><div class="feature"><div class="feature-icon" aria-hidden="true">🚚</div><h3>Быстрая выдача</h3><p>Мемы добираются до чата быстрее, чем ты успеваешь написать «ахах».</p></div><div class="feature"><div class="feature-icon" aria-hidden="true">🧪</div><h3>Контроль качества</h3><p>Проверяем каждую шутку на актуальность и уровень абсурда.</p></div><div class="feature"><div class="feature-icon" aria-hidden="true">📦</div><h3>Запас на все случаи</h3><p>От реакции на понедельник до ответа на вопрос «ну как дела?».</p></div></div></div></section>
@@ -165,6 +167,12 @@ function renderFavorites() {
         button.setAttribute("aria-label", `${liked ? "Убрать" : "Добавить"} «${cardTitle(card.dataset.id)}» ${liked ? "из" : "в"} избранное`);
     }
 }
+
+document.querySelectorAll(".meme-image img").forEach(image => image.addEventListener("error", () => {
+    image.hidden = true;
+    const fallback = image.nextElementSibling;
+    if (fallback) fallback.hidden = false;
+}));
 
 document.querySelectorAll(".filter").forEach(button => button.addEventListener("click", () => {
     document.querySelectorAll(".filter").forEach(filter => {
