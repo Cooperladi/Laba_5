@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11131b">
+  <meta name="description" content="Мемный склад — каталог мемов на любой случай.">
+  <title>Мемный склад</title>
+  <link rel="stylesheet" href="./static/css/design.css">
+  <script src="./static/js/app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <nav aria-label="Основная навигация">
+      <a class="logo" href="#top">📦 МЕМНЫЙ СКЛАД</a>
+      <div class="nav-links">
+        <a href="#about">О складе</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#features">Преимущества</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+      <button class="cart-open" id="open-cart" type="button" aria-haspopup="dialog">
+        Корзина <span class="cart-count" id="cart-count" aria-label="0 товаров в корзине">0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">Склад хорошего настроения</p>
+      <h1>Твой запас <span>мемов</span><br>на любой случай</h1>
+      <p>Лучшие мемы, проверенный юмор и интернет-безумие — всегда под рукой.</p>
+      <a href="#catalog" class="btn">Открыть каталог →</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">Складируем смешное</h2>
+      <p class="section-description">Каждый мем проходит проверку на узнаваемость, абсурдность и желание отправить его другу.</p>
+      <div class="stats">
+        <article class="stat"><strong>24/7</strong><p>Работаем круглосуточно</p></article>
+        <article class="stat"><strong>∞</strong><p>Места для новых мемов</p></article>
+        <article class="stat"><strong>0%</strong><p>Серьёзности в каждом заказе</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog" id="catalog">
+    <div class="container">
+      <h2 class="section-title">Каталог мемов</h2>
+      <p class="section-description">Выбирай мем под настроение, добавляй в избранное или в условную корзину.</p>
+      <div class="filters" aria-label="Фильтр каталога">
+        <button class="filter active" type="button" data-filter="all" aria-pressed="true">Все мемы</button>
+        <button class="filter" type="button" data-filter="classic" aria-pressed="false">Классика</button>
+        <button class="filter" type="button" data-filter="reaction" aria-pressed="false">Реакции</button>
+        <button class="filter" type="button" data-filter="animals" aria-pressed="false">Животные</button>
+      </div>
+      <div class="cards">
+        <article class="card" data-id="sigma" data-category="classic">
+          <div class="meme-image yellow"><img src="https://raw.githubusercontent.com/Cooperladi/Laba_5/5479b4dcdb12b1705cdb32fe9617d0ef10a0baa4/foto/1.jpeg" alt="Мем Сигма-режим" loading="eager" decoding="async"><span class="image-fallback" aria-hidden="true">🗿</span></div>
+          <div class="card-content"><h3>Сигма-режим</h3><p>Для ситуаций, когда просто молча делаешь своё дело.</p><div class="card-bottom"><span class="price">99 вайб-коинов</span><button class="like" type="button" aria-pressed="false" aria-label="Добавить в избранное">♡</button><button class="btn add" type="button">В корзину +</button></div></div>
+        </article>
+        <article class="card" data-id="frog" data-category="animals">
+          <div class="meme-image pink"><img src="https://raw.githubusercontent.com/Cooperladi/Laba_5/5479b4dcdb12b1705cdb32fe9617d0ef10a0baa4/foto/2.jpeg" alt="Мем Лягушачий дзен" loading="lazy" decoding="async"><span class="image-fallback" aria-hidden="true">🐸</span></div>
+          <div class="card-content"><h3>Лягушачий дзен</h3><p>Когда дедлайны горят, а ты решил быть лягушкой.</p><div class="card-bottom"><span class="price">75 вайб-коинов</span><button class="like" type="button" aria-pressed="false" aria-label="Добавить в избранное">♡</button><button class="btn add" type="button">В корзину +</button></div></div>
+        </article>
+        <article class="card" data-id="deadline" data-category="reaction">
+          <div class="meme-image blue"><img src="https://raw.githubusercontent.com/Cooperladi/Laba_5/5479b4dcdb12b1705cdb32fe9617d0ef10a0baa4/foto/3.jpeg" alt="Мем Я после дедлайна" loading="lazy" decoding="async"><span class="image-fallback" aria-hidden="true">💀</span></div>
+          <div class="card-content"><h3>Я после дедлайна</h3><p>Универсальная реакция на новости и сообщения.</p><div class="card-bottom"><span class="price">120 вайб-коинов</span><button class="like" type="button" aria-pressed="false" aria-label="Добавить в избранное">♡</button><button class="btn add" type="button">В корзину +</button></div></div>
+        </article>
+        <article class="card" data-id="cat" data-category="animals">
+          <div class="meme-image green"><span class="image-fallback" aria-hidden="true">🐈</span></div>
+          <div class="card-content"><h3>Кот проверяет</h3><p>Одобрено главным специалистом по лежанию на клавиатуре.</p><div class="card-bottom"><span class="price">80 вайб-коинов</span><button class="like" type="button" aria-pressed="false" aria-label="Добавить в избранное">♡</button><button class="btn add" type="button">В корзину +</button></div></div>
+        </article>
+        <article class="card" data-id="clown" data-category="classic">
+          <div class="meme-image orange"><span class="image-fallback" aria-hidden="true">🤡</span></div>
+          <div class="card-content"><h3>План был надёжный</h3><p>Для тех случаев, когда всё пошло не по плану.</p><div class="card-bottom"><span class="price">110 вайб-коинов</span><button class="like" type="button" aria-pressed="false" aria-label="Добавить в избранное">♡</button><button class="btn add" type="button">В корзину +</button></div></div>
+        </article>
+        <article class="card" data-id="melting" data-category="reaction">
+          <div class="meme-image purple"><span class="image-fallback" aria-hidden="true">🫠</span></div>
+          <div class="card-content"><h3>Всё под контролем</h3><p>Когда вокруг хаос, но ты сохраняешь лицо.</p><div class="card-bottom"><span class="price">95 вайб-коинов</span><button class="like" type="button" aria-pressed="false" aria-label="Добавить в избранное">♡</button><button class="btn add" type="button">В корзину +</button></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="features"><div class="container"><h2 class="section-title">Почему мемы у нас?</h2><div class="features">
+    <article class="feature"><div class="feature-icon" aria-hidden="true">🚚</div><h3>Быстрая выдача</h3><p>Мемы добираются до чата быстрее, чем ты успеваешь написать «ахах».</p></article>
+    <article class="feature"><div class="feature-icon" aria-hidden="true">🧪</div><h3>Контроль качества</h3><p>Проверяем каждую шутку на актуальность и уровень абсурда.</p></article>
+    <article class="feature"><div class="feature-icon" aria-hidden="true">📦</div><h3>Запас на все случаи</h3><p>От реакции на понедельник до ответа на вопрос «ну как дела?».</p></article>
+  </div></div></section>
+  <section class="quote-section"><div class="container"><blockquote class="quote">«Если жизнь подкинула лимоны — <span>сделай из них мем.</span>»</blockquote></div></section>
+  <section id="contacts"><div class="container"><h2 class="section-title">Контакты</h2><div class="contacts">
+    <div class="contact-box"><h3>Есть мем? Несите сюда!</h3><p>📍 Адрес: Интернет, сектор «Где-то в сети»</p><p>🕒 График: круглосуточно</p><p>✉️ Почта: hello@mem-sklad.example</p><p>📦 Принимаем мемы и хорошее настроение.</p></div>
+    <div class="map" aria-label="Мемный склад"><span aria-hidden="true">📍</span><strong>МЕМНЫЙ СКЛАД</strong></div>
+  </div></div></section>
+</main>
+<footer><div class="container">© 2026 Мемный склад. Все мемы условно сохранены.</div></footer>
+<dialog id="cart-dialog" aria-labelledby="cart-title"><div class="dialog-head"><h2 id="cart-title">Корзина</h2><button class="dialog-close" id="close-cart" type="button">Закрыть</button></div><p id="cart-empty">Пока здесь пусто. Самое время добавить мем!</p><ul id="cart-items" class="cart-items"></ul><button class="clear-cart" id="clear-cart" type="button" hidden>Очистить корзину</button></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
