@@ -4,17 +4,16 @@ from flask import Flask, render_template_string
 
 app = Flask(__name__)
 
-# Изображения 1.jpeg–3.jpeg находятся в папке foto ветки design.
-# Постоянная ссылка на коммит не зависит от дальнейших переименований ветки.
+# Альтернативные изображения из папки foto ветки design.
 IMAGE_BASE = (
     "https://raw.githubusercontent.com/Cooperladi/Laba_5/"
     "d454aa4afe6c35a18d27f1d6a59c8f7bc6832926/foto/"
 )
 
 MEMES = [
-    {"id": "sigma", "emoji": "🗿", "image": IMAGE_BASE + "1.jpeg", "color": "yellow", "category": "classic", "title": "Сигма-режим", "description": "Для ситуаций, когда просто молча делаешь своё дело.", "price": "99 вайб-коинов"},
-    {"id": "frog", "emoji": "🐸", "image": IMAGE_BASE + "2.jpeg", "color": "pink", "category": "animals", "title": "Лягушачий дзен", "description": "Когда дедлайны горят, а ты решил быть лягушкой.", "price": "75 вайб-коинов"},
-    {"id": "deadline", "emoji": "💀", "image": IMAGE_BASE + "3.jpeg", "color": "blue", "category": "reaction", "title": "Я после дедлайна", "description": "Универсальная реакция на новости и сообщения.", "price": "120 вайб-коинов"},
+    {"id": "sigma", "emoji": "🗿", "image": IMAGE_BASE + "foto1.jpg", "color": "yellow", "category": "classic", "title": "Сигма-режим", "description": "Для ситуаций, когда просто молча делаешь своё дело.", "price": "99 вайб-коинов"},
+    {"id": "frog", "emoji": "🐸", "image": IMAGE_BASE + "foto2.webp", "color": "pink", "category": "animals", "title": "Лягушачий дзен", "description": "Когда дедлайны горят, а ты решил быть лягушкой.", "price": "75 вайб-коинов"},
+    {"id": "deadline", "emoji": "💀", "image": IMAGE_BASE + "foto3.jpg", "color": "blue", "category": "reaction", "title": "Я после дедлайна", "description": "Универсальная реакция на новости и сообщения.", "price": "120 вайб-коинов"},
     {"id": "cat", "emoji": "🐈", "color": "green", "category": "animals", "title": "Кот проверяет", "description": "Одобрено главным специалистом по лежанию на клавиатуре.", "price": "80 вайб-коинов"},
     {"id": "clown", "emoji": "🤡", "color": "orange", "category": "classic", "title": "План был надёжный", "description": "Для тех случаев, когда всё пошло не по плану.", "price": "110 вайб-коинов"},
     {"id": "melting", "emoji": "🫠", "color": "purple", "category": "reaction", "title": "Всё под контролем", "description": "Когда вокруг хаос, но ты сохраняешь лицо.", "price": "95 вайб-коинов"},
@@ -42,7 +41,7 @@ HTML = r"""
     <section class="catalog" id="catalog"><div class="container"><h2 class="section-title">Каталог мемов</h2><p class="section-description">Выбирай мем под настроение, добавляй в избранное или в условную корзину.</p>
         <div class="filters" aria-label="Фильтр каталога"><button class="filter active" type="button" data-filter="all" aria-pressed="true">Все мемы</button><button class="filter" type="button" data-filter="classic" aria-pressed="false">Классика</button><button class="filter" type="button" data-filter="reaction" aria-pressed="false">Реакции</button><button class="filter" type="button" data-filter="animals" aria-pressed="false">Животные</button></div>
         <div class="cards">{% for meme in memes %}<article class="card" data-id="{{ meme.id }}" data-category="{{ meme.category }}">
-            <div class="meme-image {{ meme.color }}"><span class="image-fallback" aria-hidden="true">{{ meme.emoji }}</span>{% if meme.image %}<img src="{{ meme.image }}" alt="Мем: {{ meme.title }}" {% if loop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">{% endif %}</div>
+            <div class="meme-image {{ meme.color }}"><span class="image-fallback" aria-hidden="true">{{ meme.emoji }}</span>{% if meme.image %}<img src="{{ meme.image }}" alt="Мем: {{ meme.title }}" {% if loop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">{% endif %}<span class="image-caption" aria-hidden="true">{{ meme.title }}</span></div>
             <div class="card-content"><h3>{{ meme.title }}</h3><p>{{ meme.description }}</p><div class="card-bottom"><span class="price">{{ meme.price }}</span><button class="like" type="button" aria-pressed="false" aria-label="Добавить в избранное">♡</button><button class="btn add" type="button">В корзину +</button></div></div>
         </article>{% endfor %}</div>
     </div></section>
@@ -76,12 +75,12 @@ function renderCart() {
     for (const [id, count] of entries) { const row = document.createElement("li"); row.className = "cart-row"; const title = document.createElement("span"); title.textContent = cardTitle(id); const quantity = document.createElement("span"); quantity.textContent = `× ${count}`; const remove = document.createElement("button"); remove.type = "button"; remove.dataset.remove = id; remove.textContent = "Убрать"; remove.setAttribute("aria-label", `Убрать «${cardTitle(id)}» из корзины`); row.append(title, quantity, remove); list.append(row); }
 }
 function renderFavorites() { for (const card of cards) { const button = card.querySelector(".like"); const liked = favorites.has(card.dataset.id); button.classList.toggle("liked", liked); button.setAttribute("aria-pressed", String(liked)); button.textContent = liked ? "♥" : "♡"; button.setAttribute("aria-label", `${liked ? "Убрать" : "Добавить"} «${cardTitle(card.dataset.id)}» ${liked ? "из" : "в"} избранное`); } }
-// Показываем эмодзи до успешной загрузки; при ошибке остаётся резервная иллюстрация.
+// Эмодзи виден во время загрузки и останется вместо изображения при ошибке.
 document.querySelectorAll(".meme-image img").forEach(image => {
-    const markLoaded = () => image.closest(".meme-image").classList.add("image-loaded");
-    image.addEventListener("load", markLoaded, {once: true});
-    image.addEventListener("error", () => { image.hidden = true; image.closest(".meme-image").classList.add("image-failed"); }, {once: true});
-    if (image.complete && image.naturalWidth > 0) markLoaded();
+    const frame = image.closest(".meme-image");
+    image.addEventListener("load", () => frame.classList.add("image-loaded"), {once: true});
+    image.addEventListener("error", () => { image.hidden = true; frame.classList.add("image-failed"); }, {once: true});
+    if (image.complete && image.naturalWidth > 0) frame.classList.add("image-loaded");
 });
 document.querySelectorAll(".filter").forEach(button => button.addEventListener("click", () => {
     document.querySelectorAll(".filter").forEach(filter => { filter.classList.toggle("active", filter === button); filter.setAttribute("aria-pressed", String(filter === button)); });
